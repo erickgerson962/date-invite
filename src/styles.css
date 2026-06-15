@@ -1,0 +1,119 @@
+.root-fix{}
+:root{
+  --bg1:#fff0f6;--bg2:#fff7e6;--accent:#ff1654;--muted:#5a5a5a
+}
+html,body{height:100%;margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;background:radial-gradient(circle at 10% 10%,var(--bg1),var(--bg2));-webkit-font-smoothing:antialiased}
+.app-root{min-height:100%;display:flex;align-items:center;justify-content:center;padding:40px}
+.card{width:80%;max-width:900px;background:linear-gradient(180deg,rgba(255,255,255,0.97),rgba(255,250,250,0.97));border-radius:22px;padding:42px 40px;box-shadow:0 18px 60px rgba(0,0,0,0.12);position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:center}
+.music-toggle{position:absolute;right:18px;top:16px;background:rgba(255,255,255,0.95);width:36px;height:36px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;box-shadow:0 6px 12px rgba(0,0,0,0.08);cursor:pointer;border:1px solid rgba(0,0,0,0.06);z-index:5;transition:transform .12s,background .12s}
+.music-toggle:hover{transform:scale(1.06)}
+.music-toggle.active{background:linear-gradient(90deg,#ff758c,#ff4d7e);color:white}
+.hearts{position:absolute;inset:0;pointer-events:none;opacity:0.12;background-image:radial-gradient(circle at 10% 20%, rgba(255,77,126,0.08) 0 30px, transparent 31px), radial-gradient(circle at 80% 80%, rgba(255,180,200,0.06) 0 40px, transparent 41px)}
+/* heart elements */
+.card{width:100%;max-width:520px;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,250,250,0.95));border-radius:20px;padding:28px 28px 34px;box-shadow:0 10px 40px rgba(0,0,0,0.08);position:relative;overflow:hidden}
+.card > :not(.hearts){position:relative;z-index:1}
+.hearts{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0.14}
+.heart{position:absolute;bottom:-40px;color:rgba(255,77,126,0.95);filter:drop-shadow(0 6px 12px rgba(255,77,126,0.12));animation-name:floatUp;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0deg);opacity:0}
+  10%{opacity:1}
+  100%{transform:translateY(-120vh) rotate(360deg);opacity:0}
+}
+header{display:flex;align-items:flex-end;gap:12px}
+.h1-fix{}
+h1{font-family:Poppins,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;font-weight:600;font-size:42px;margin:0;color:var(--accent);line-height:1}
+.lead{margin:4px 0 0;color:var(--muted)}
+.choices{display:flex;gap:14px;margin-top:18px;align-items:center}
+button{padding:12px 20px;border-radius:12px;border:none;cursor:pointer;font-weight:600;font-size:16px}
+.yes{background:linear-gradient(90deg,#ff758c,#ff4d7e);color:white;box-shadow:0 8px 18px rgba(255,77,126,0.18);transform-origin:center}
+.yes:active{transform:scale(.98)}
+.pulse{animation:beat 1.2s infinite}
+@keyframes beat{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.no{background:#fff;border:2px solid #ffd6e6;color:var(--accent);position:relative}
+.message{margin-top:12px;color:var(--muted)}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:18px}
+.day{height:46px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff0);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 12px rgba(0,0,0,0.04);font-weight:600}
+.day:hover{transform:translateY(-6px);transition:transform .15s}
+.selected{background:linear-gradient(90deg,#ffd6e6,#ffb3cc);color:#8b0036}
+.footer{display:flex;justify-content:center;margin-top:18px}
+.note{font-size:13px;color:#8a6b79}
+.center{display:flex;justify-content:center}
+.choose-title{font-family:'Great Vibes', cursive;font-size:36px;margin-bottom:6px}
+.back{background:#fff;border:1px solid #ffdbe8;padding:10px 14px;border-radius:10px}
+.final{font-family:'Great Vibes', cursive;font-size:44px;color:#c81b4f}
+
+/* big decorative hearts on card */
+.card::before,
+.card::after{
+  content:'';
+  position:absolute;
+  width:220px;height:220px;opacity:0.06;background:radial-gradient(circle at 30% 30%, rgba(255,77,126,0.18), transparent 40%);
+  transform:rotate(-15deg);border-radius:30%;pointer-events:none;z-index:0
+}
+.card::before{left:-80px;top:-60px}
+.card::after{right:-80px;bottom:-80px;transform:rotate(10deg)}
+
+/* make content breathe */
+.choices{margin-top:22px}
+.message{margin-top:18px}
+
+/* Chicken & egg confirmation animation */
+.chicken-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:6px}
+.chicken{width:140px;height:120px;transform:translateX(-120%);animation:chickenEnter 900ms ease-out forwards}
+.chicken svg{width:100%;height:100%;display:block}
+.egg{font-size:48px;opacity:0;transform:translateY(-20px) scale(.8);display:inline-block}
+.egg.show{animation:eggDrop 700ms cubic-bezier(.22,.9,.28,1) forwards}
+.egg.crack{animation:eggCrack 800ms steps(1) forwards}
+.msg-reveal{opacity:0;transform:translateY(12px) scale(.98);transition:all .45s ease;display:inline-block}
+.msg-reveal.show{opacity:1;transform:translateY(0) scale(1)}
+
+@keyframes chickenEnter{
+  0%{transform:translateX(-120%)}
+  60%{transform:translateX(12%)}
+  100%{transform:translateX(0)}
+}
+
+@keyframes eggDrop{
+  0%{opacity:0;transform:translateY(-40px) scale(.8)}
+  60%{opacity:1;transform:translateY(6px) scale(1)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes eggCrack{
+  0%{transform:scale(1);opacity:1}
+  40%{transform:scale(.96) rotate(-6deg)}
+  80%{transform:scale(1.02) rotate(6deg);opacity:1}
+  100%{transform:scale(0.98) rotate(0);opacity:0}
+}
+
+
+/* Theme picker styles */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.theme-card{background:linear-gradient(180deg,#fff,#fffaf6);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;border:1px solid rgba(0,0,0,0.04)}
+.theme-emoji{font-size:34px}
+.theme-label{font-weight:700;color:#8b0036}
+.theme-text{font-size:13px;color:#8a6b79;text-align:center}
+.theme-card:hover{transform:translateY(-6px);transition:transform .14s}
+.theme-selected{box-shadow:0 8px 20px rgba(255,77,126,0.12);transform:scale(1.02);border-color:rgba(255,77,126,0.18)}
+
+/* Big pleading emoji on the initial ask screen */
+.big-emoji{display:flex;align-items:center;justify-content:center;font-size:96px;line-height:1;margin-bottom:6px;filter:drop-shadow(0 12px 18px rgba(200,30,80,0.12));transform-origin:center;animation:emojiFloat 3.6s ease-in-out infinite, emojiPulse 2.8s ease-in-out infinite;pointer-events:none}
+.big-emoji[aria-hidden="true"]{user-select:none}
+
+@keyframes emojiFloat{
+  0%{transform:translateY(0) rotate(-2deg)}
+  25%{transform:translateY(-8px) rotate(2deg)}
+  50%{transform:translateY(0) rotate(-1deg)}
+  75%{transform:translateY(-6px) rotate(1deg)}
+  100%{transform:translateY(0) rotate(-2deg)}
+}
+
+@keyframes emojiPulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+
+@media (max-width:520px){
+  .big-emoji{font-size:72px}
+}
